@@ -6,7 +6,6 @@ import tw2_jsonrpc as rpc
 
 from ._configuration import ConfigurationService
 from ._tables import TablesService
-from ._cursors import CursorsService
 from ._connectors import ConnectorsService
 from ._logging import LoggingService
 from ._agents import AgentsService
@@ -23,7 +22,6 @@ class TriggerwareClient:
         self._peer = peer
         self.configuration = ConfigurationService(peer)
         self.tables = TablesService(peer)
-        self.cursors = CursorsService(peer)
         self.connectors = ConnectorsService(peer)
         self.logging = LoggingService(peer)
         self.agents = AgentsService(peer)

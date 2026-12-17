@@ -1,7 +1,6 @@
 export * from "./client.js"
 export * from "./configuration.js"
 export * from "./tables.js"
-export * from "./cursors.js"
 export * from "./connectors.js"
 export * from "./agents.js"
 export * from "./tools.js"

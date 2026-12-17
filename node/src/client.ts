@@ -1,7 +1,6 @@
 import { connectTcp as rpcConnectTcp, connectWs as rpcConnectWs, type Peer } from "tw2-jsonrpc"
 import { ConfigurationService } from "./configuration.js"
 import { TablesService } from "./tables.js"
-import { CursorsService } from "./cursors.js"
 import { ConnectorsService } from "./connectors.js"
 import { AgentsService } from "./agents.js"
 import { ToolsService } from "./tools.js"
@@ -16,7 +15,6 @@ import { splitAddress } from "./utils.js"
 export class TriggerwareClient {
   readonly configuration: ConfigurationService
   readonly tables: TablesService
-  readonly cursors: CursorsService
   readonly connectors: ConnectorsService
   readonly agents: AgentsService
   readonly tools: ToolsService
@@ -33,7 +31,6 @@ export class TriggerwareClient {
     this.#peer = peer
     this.configuration = new ConfigurationService(peer)
     this.tables = new TablesService(peer)
-    this.cursors = new CursorsService(peer)
     this.connectors = new ConnectorsService(peer)
     this.agents = new AgentsService(peer)
     this.tools = new ToolsService(peer)

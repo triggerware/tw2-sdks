@@ -1,4 +1,4 @@
-The Triggerware Python SDK is an asynchronous Python client for a Triggerware server. It exposes Triggerware's tables, tools, queries, triggers, agents, connectors, runtimes, configuration, logging, cursors, and system operations as typed Python methods. Use it to communicate with Triggerware without manually constructing JSON-RPC requests. It also provides typed resource definitions and asynchronous helpers for streamed query results and trigger notifications.
+The Triggerware Python SDK is an asynchronous Python client for a Triggerware server. It exposes Triggerware's tables, tools, queries, triggers, agents, connectors, runtimes, configuration, logging, and system operations as typed Python methods. Use it to communicate with Triggerware without manually constructing JSON-RPC requests. It also provides typed resource definitions and asynchronous helpers for saved query results and trigger notifications.
 
 By default, a locally running Triggerware server accepts TCP SDK connections at `localhost:5221`.
 
@@ -85,30 +85,6 @@ By default, a locally running Triggerware server accepts TCP SDK connections at 
 21. `async client.tables.configure(name: str, config: dict[str, Any] | None = None, *, secure: bool = False) -> Authorization`
 
     This is used for configuring a standalone table directly or starting its secure configuration flow.
-
-22. `Cursor(peer: rpc.Peer, *, cursor: str, sql: str, signature: list[CursorColumn], rows: list[list[Any]], exhausted: bool) -> None`
-
-    This is used for representing an open Triggerware cursor and its current buffered rows and execution state.
-
-23. `async Cursor.fetch() -> list[list[Any]]`
-
-    This is used for fetching the next batch of rows from an open cursor.
-
-24. `async Cursor.close() -> None`
-
-    This is used for closing a cursor and releasing its server-side execution state.
-
-25. `Cursor.__aiter__() -> Cursor`
-
-    This is used for beginning asynchronous iteration over a cursor's buffered and future rows.
-
-26. `async Cursor.__anext__() -> list[Any]`
-
-    This is used for returning the next cursor row during asynchronous iteration.
-
-27. `async client.cursors.open(*, sql: str | None = None, prompt: str | None = None, batch_size: int | None = None, timeout_ms: int | None = None) -> Cursor`
-
-    This is used for opening a cursor from exactly one SQL query or natural-language prompt.
 
 28. `async client.connectors.install(*, name: str | None = None, url: str | None = None, tag: str | None = None, config: dict[str, Any] | None = None, secure: bool = False) -> Authorization`
 

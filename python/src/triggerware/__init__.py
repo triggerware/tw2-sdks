@@ -8,7 +8,6 @@ from ._tables import (
     TableMetadata,
     TableRuntime,
 )
-from ._cursors import Cursor, CursorColumn
 from ._connectors import Connector, ConnectorCatalogEntry, ConnectorDescription, ConnectorRuntime
 from ._logging import LogLevel
 from ._queries import (
@@ -45,8 +44,6 @@ __all__ = [
     "TableGenerator",
     "TableMetadata",
     "TableRuntime",
-    "Cursor",
-    "CursorColumn",
     "Connector",
     "ConnectorCatalogEntry",
     "ConnectorDescription",

@@ -58,34 +58,6 @@ By default, a locally running Triggerware server accepts TCP SDK connections at 
 
     This is used for configuring a standalone table or starting its secure configuration flow.
 
-15. `pub async fn CursorsService::open(&self, options: CursorOpenOptions) -> Result<Cursor>`
-
-    This is used for opening a cursor from SQL or a natural-language prompt and receiving its first rows.
-
-16. `pub fn Cursor::sql(&self) -> &str`
-
-    This is used for reading the SQL associated with a cursor.
-
-17. `pub fn Cursor::signature(&self) -> &[CursorColumn]`
-
-    This is used for reading the cursor's result-column signature.
-
-18. `pub fn Cursor::is_exhausted(&self) -> bool`
-
-    This is used for checking whether a cursor has no more rows to fetch.
-
-19. `pub async fn Cursor::fetch(&mut self) -> Result<Vec<Vec<Value>>>`
-
-    This is used for fetching the next batch of rows from a cursor.
-
-20. `pub async fn Cursor::next(&mut self) -> Result<Option<Vec<Value>>>`
-
-    This is used for consuming one row at a time while fetching additional batches as needed.
-
-21. `pub async fn Cursor::close(&mut self) -> Result<()>`
-
-    This is used for closing a cursor and releasing its server-side execution state.
-
 22. `pub async fn ConnectorsService::install(&self, options: ConnectorInstall) -> Result<AuthorizationResult>`
 
     This is used for installing a connector from the catalog or a repository URL.

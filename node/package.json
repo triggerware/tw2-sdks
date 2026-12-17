@@ -29,6 +29,7 @@
     "yaml": "^2.8.1"
   },
   "devDependencies": {
+    "prettier": "^3.10.2",
     "typescript": "^5.6.0"
   }
 }

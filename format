@@ -1,0 +1,5 @@
+#!/bin/sh
+set -e
+(cd rust && cargo fmt)
+(cd node && ./node_modules/.bin/prettier --write '**/*.{ts,tsx}')
+(cd python && uv run black .)

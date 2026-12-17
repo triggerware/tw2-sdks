@@ -5,7 +5,6 @@ use tw2_jsonrpc::prelude::*;
 mod configuration;
 mod types;
 mod tables;
-mod cursors;
 mod connectors;
 mod logging;
 mod agents;
@@ -19,12 +18,11 @@ mod system;
 mod triggers;
 
 pub use configuration::{Configuration, ConfigurationResult, ConfigurationUpdate};
-pub use types::{AuthorizationResult, ResourceConfiguration, Runtime};
+pub use types::{AuthorizationResult, ResourceConfiguration, RunOptions, Runtime};
 pub use tables::{
     Table, TableColumn, TableConnector, TableGenerator,
     TableMetadata, TablesSyncOptions, TableWrite,
 };
-pub use cursors::{Cursor, CursorColumn, CursorOpenOptions, RunOptions};
 pub use connectors::{
     Connector, ConnectorCatalogEntry, ConnectorConfiguration, ConnectorDescription,
     ConnectorInstall, ConnectorReference,
@@ -47,8 +45,7 @@ pub mod prelude {
     pub use crate::agents::{AgentMetadata, AgentWrite};
     pub use crate::tools::{ToolMetadata, ToolParameter, ToolWrite};
     pub use crate::tables::{TablesSyncOptions, TableWrite};
-    pub use crate::{ExternalRuntime, LogLevel, ResourceConfiguration, Runtime};
-    pub use crate::cursors::{CursorOpenOptions, RunOptions};
+    pub use crate::{ExternalRuntime, LogLevel, ResourceConfiguration, RunOptions, Runtime};
     pub use crate::connectors::{ConnectorConfiguration, ConnectorInstall, ConnectorReference};
     pub use crate::queries::{QueryConvertOptions, QueryFetchOptions, QueryParameterValue, QueryWrite};
     pub use crate::triggers::TriggerWrite;
@@ -58,7 +55,6 @@ pub mod prelude {
 pub struct TriggerwareClient {
     pub configuration: configuration::ConfigurationService,
     pub tables: tables::TablesService,
-    pub cursors: cursors::CursorsService,
     pub connectors: connectors::ConnectorsService,
     pub logging: logging::LoggingService,
     pub agents: agents::AgentsService,
@@ -91,7 +87,6 @@ impl TriggerwareClient {
         Self {
             configuration: configuration::ConfigurationService::new(peer.clone()),
             tables: tables::TablesService::new(peer.clone()),
-            cursors: cursors::CursorsService::new(peer.clone()),
             connectors: connectors::ConnectorsService::new(peer.clone()),
             logging: logging::LoggingService::new(peer.clone()),
             agents: agents::AgentsService::new(peer.clone()),

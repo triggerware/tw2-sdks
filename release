@@ -1,0 +1,38 @@
+#!/bin/sh
+set -eu
+
+cd "$(dirname "$0")/.."
+
+python_version=$(awk -F '"' '/^version = "/ { print $2; exit }' python/pyproject.toml)
+rust_version=$(awk -F '"' '/^version = "/ { print $2; exit }' rust/Cargo.toml)
+npm_version=$(jq -er '.version' node/package.json)
+
+published() {
+  status=$(curl -sS -o /dev/null -w '%{http_code}' \
+    -A 'tw2-sdk-release (https://triggerware.click)' "$1") || exit 1
+
+  case "$status" in
+    200) printf 'Skipping %s %s: already published\n' "$2" "$3" ;;
+    404) return 1 ;;
+    *) printf 'Registry check failed for %s (HTTP %s)\n' "$2" "$status" >&2
+       exit 1 ;;
+  esac
+}
+
+tmp=$(mktemp -d)
+trap 'rm -rf "$tmp"' EXIT
+
+if ! published "https://pypi.org/pypi/triggerware/$python_version/json" Python "$python_version"; then
+    UV_PUBLISH_TOKEN=$(printf '%s' "${TW2_PM_SECRETS:-}" | jq -r '.python // empty') \
+      uv publish "$tmp/python"/*
+fi
+
+if ! published "https://crates.io/api/v1/crates/triggerware/$rust_version" Rust "$rust_version"; then
+  CARGO_REGISTRY_TOKEN=$(printf '%s' "${TW2_PM_SECRETS:-}" | jq -r '.rust // empty') \
+    cargo publish --manifest-path rust/Cargo.toml --allow-dirty
+fi
+
+if ! published "https://registry.npmjs.org/triggerware/$npm_version" npm "$npm_version"; then
+    NODE_AUTH_TOKEN=$(printf '%s' "${TW2_PM_SECRETS:-}" | jq -r '.node // .npm // empty') \
+      npm publish --userconfig "$tmp/npmrc"
+fi
